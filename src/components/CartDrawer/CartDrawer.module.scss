@@ -1,0 +1,224 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: $z-drawer;
+  animation: fadeIn 0.2s ease;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 420px;
+  background-color: $white;
+  box-shadow: $shadow-xl;
+  display: flex;
+  flex-direction: column;
+  animation: slideInRight 0.3s ease;
+  z-index: $z-drawer + 1;
+}
+
+.header {
+  @include flex-between;
+  padding: $space-5 $space-6;
+  border-bottom: 1px solid $pink-100;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: $font-size-xl;
+}
+
+.closeBtn {
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: $color-text;
+  transition: all $transition-base;
+
+  &:hover {
+    background-color: $pink-100;
+    color: $color-primary;
+  }
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  @include hide-scrollbar;
+}
+
+.empty {
+  @include flex-center;
+  @include flex-column;
+  gap: $space-6;
+  height: 100%;
+  color: $color-text-muted;
+  font-size: $font-size-base;
+}
+
+.list {
+  padding: $space-4 $space-6;
+}
+
+.item {
+  display: flex;
+  gap: $space-4;
+  padding: $space-4 0;
+  border-bottom: 1px solid $pink-50;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.itemImage {
+  width: 80px;
+  height: 80px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background-color: $pink-50;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.itemInfo {
+  @include flex-column;
+  gap: $space-1;
+  flex: 1;
+  min-width: 0;
+}
+
+.itemName {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  text-decoration: none;
+  @include line-clamp(1);
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.itemVariant {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.itemPrice {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.itemActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $space-1;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid $pink-200;
+  border-radius: $radius-full;
+  overflow: hidden;
+
+  button {
+    @include flex-center;
+    width: 28px;
+    height: 28px;
+    font-size: $font-size-sm;
+    color: $color-text;
+    transition: all $transition-fast;
+
+    &:hover:not(:disabled) {
+      background-color: $pink-100;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+
+  span {
+    min-width: 28px;
+    text-align: center;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.removeBtn {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  text-decoration: underline;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $error;
+  }
+}
+
+.footer {
+  border-top: 1px solid $pink-100;
+  padding: $space-5 $space-6;
+  @include flex-column;
+  gap: $space-3;
+}
+
+.totalRow {
+  @include flex-between;
+  font-size: $font-size-base;
+}
+
+.totalPrice {
+  font-weight: $font-weight-bold;
+  font-size: $font-size-lg;
+}
+
+.shippingNote {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+.checkoutBtn {
+  width: 100%;
+}
+
+.clearBtn {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  text-align: center;
+  text-decoration: underline;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $error;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}

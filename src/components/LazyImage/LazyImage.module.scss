@@ -1,0 +1,48 @@
+@use '../../styles/variables' as *;
+
+.wrapper {
+  position: relative;
+  overflow: hidden;
+  background-color: $pink-100;
+  border-radius: $radius-md;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    $pink-100 25%,
+    $pink-50 50%,
+    $pink-100 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.loaded {
+  opacity: 1;
+}
+
+.errorFallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $pink-100;
+  color: $gray-300;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

@@ -1,0 +1,251 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  @include section-padding;
+}
+
+.container {
+  @include container;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  margin-bottom: $space-8;
+
+  a {
+    transition: color $transition-base;
+    &:hover { color: $color-primary; }
+  }
+
+  span:last-child {
+    color: $color-text;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+
+  @include lg {
+    grid-template-columns: 1fr 1fr;
+    gap: $space-12;
+  }
+}
+
+.gallery {
+  position: relative;
+}
+
+.mainImage {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background-color: $pink-50;
+}
+
+.saleBadge {
+  position: absolute;
+  top: $space-4;
+  left: $space-4;
+  background-color: $color-primary;
+  color: $white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+  z-index: 2;
+}
+
+.info {
+  @include flex-column;
+  gap: $space-5;
+}
+
+.name {
+  @include heading($font-size-2xl);
+
+  @include md {
+    @include heading($font-size-3xl);
+  }
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.stars {
+  color: #F59E0B;
+  font-size: $font-size-base;
+  letter-spacing: 2px;
+}
+
+.ratingText {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.pricing {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.price {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-text;
+}
+
+.comparePrice {
+  font-size: $font-size-lg;
+  color: $color-text-muted;
+  text-decoration: line-through;
+}
+
+.discount {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  background-color: $pink-100;
+  padding: $space-1 $space-2;
+  border-radius: $radius-full;
+}
+
+.description {
+  font-size: $font-size-base;
+  color: $color-text-light;
+  line-height: $line-height-relaxed;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.variants {
+  @include flex-column;
+  gap: $space-3;
+}
+
+.variantOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+.variantBtn {
+  @include flex-column;
+  align-items: center;
+  gap: 2px;
+  padding: $space-3 $space-5;
+  border: 2px solid $pink-200;
+  border-radius: $radius-md;
+  background: $white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  cursor: pointer;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+
+  &.selected {
+    border-color: $color-primary;
+    background-color: $pink-50;
+    color: $color-primary;
+  }
+}
+
+.variantSize {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  font-weight: $font-weight-normal;
+}
+
+.quantitySection {
+  @include flex-column;
+  gap: $space-3;
+}
+
+.quantityControl {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid $pink-200;
+  border-radius: $radius-full;
+  overflow: hidden;
+
+  button {
+    @include flex-center;
+    width: 44px;
+    height: 44px;
+    font-size: $font-size-lg;
+    color: $color-text;
+    transition: all $transition-fast;
+
+    &:hover:not(:disabled) {
+      background-color: $pink-100;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+
+  span {
+    min-width: 48px;
+    text-align: center;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.addToCartBtn {
+  width: 100%;
+  font-size: $font-size-base !important;
+  padding: $space-4 $space-8 !important;
+}
+
+.features {
+  @include flex-column;
+  gap: $space-2;
+  padding: $space-5;
+  background-color: $pink-50;
+  border-radius: $radius-lg;
+
+  li {
+    font-size: $font-size-sm;
+    color: $color-text-light;
+    padding: $space-1 0;
+  }
+}
+
+.notFound {
+  @include flex-center;
+  @include flex-column;
+  gap: $space-6;
+  min-height: 50vh;
+  text-align: center;
+
+  h2 {
+    @include heading($font-size-2xl);
+  }
+
+  p {
+    color: $color-text-muted;
+  }
+}

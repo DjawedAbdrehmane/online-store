@@ -1,0 +1,30 @@
+@use 'variables' as *;
+
+// Google Fonts are loaded via index.html <link> tag for performance
+
+body {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-normal;
+  color: $color-text;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: $color-text;
+}
+
+h1 { font-size: $font-size-4xl; }
+h2 { font-size: $font-size-3xl; }
+h3 { font-size: $font-size-2xl; }
+h4 { font-size: $font-size-xl; }
+
+// Italic/script style used for romantic quotes
+.script-text {
+  font-family: $font-display;
+  font-style: italic;
+  color: $rose-gold;
+}

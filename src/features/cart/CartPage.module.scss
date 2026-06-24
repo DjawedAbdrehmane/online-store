@@ -1,0 +1,256 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  @include section-padding;
+  min-height: 60vh;
+}
+
+.container {
+  @include container;
+}
+
+.title {
+  @include heading($font-size-2xl);
+  margin-bottom: $space-8;
+
+  @include md {
+    @include heading($font-size-3xl);
+    margin-bottom: $space-10;
+  }
+}
+
+.empty {
+  @include flex-center;
+  @include flex-column;
+  gap: $space-6;
+  padding: $space-16 0;
+  color: $color-text-muted;
+
+  svg { color: $pink-200; }
+  p { font-size: $font-size-lg; }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+
+  @include lg {
+    grid-template-columns: 1fr 380px;
+    gap: $space-10;
+  }
+}
+
+.shippingProgress {
+  padding: $space-4;
+  background-color: $pink-50;
+  border-radius: $radius-md;
+  margin-bottom: $space-6;
+
+  p {
+    font-size: $font-size-sm;
+    color: $color-text-light;
+    margin-bottom: $space-2;
+  }
+}
+
+.progressBar {
+  height: 6px;
+  background-color: $pink-200;
+  border-radius: $radius-full;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, $pink-400, $color-primary);
+  border-radius: $radius-full;
+  transition: width $transition-slow;
+}
+
+.freeShippingBanner {
+  padding: $space-3 $space-4;
+  background-color: lighten($success, 42%);
+  color: darken($success, 15%);
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  margin-bottom: $space-6;
+  text-align: center;
+}
+
+.list {
+  @include flex-column;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-5 0;
+  border-bottom: 1px solid $pink-100;
+
+  @include md {
+    gap: $space-6;
+  }
+}
+
+.itemImage {
+  width: 80px;
+  height: 80px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background-color: $pink-50;
+  flex-shrink: 0;
+
+  @include md {
+    width: 100px;
+    height: 100px;
+  }
+
+  img {
+    @include cover-image;
+  }
+}
+
+.itemDetails {
+  @include flex-column;
+  gap: $space-1;
+  flex: 1;
+  min-width: 0;
+}
+
+.itemName {
+  font-weight: $font-weight-medium;
+  font-size: $font-size-sm;
+  color: $color-text;
+  @include line-clamp(1);
+
+  &:hover { color: $color-primary; }
+}
+
+.itemVariant {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.itemPrice {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.itemActions {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  flex-shrink: 0;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid $pink-200;
+  border-radius: $radius-full;
+
+  button {
+    @include flex-center;
+    width: 32px;
+    height: 32px;
+    font-size: $font-size-sm;
+
+    &:hover:not(:disabled) { background-color: $pink-100; }
+    &:disabled { opacity: 0.3; cursor: not-allowed; }
+  }
+
+  span {
+    min-width: 32px;
+    text-align: center;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.lineTotal {
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+  min-width: 60px;
+  text-align: right;
+  display: none;
+
+  @include md { display: block; }
+}
+
+.removeBtn {
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  border-radius: 50%;
+  transition: all $transition-base;
+
+  &:hover {
+    background-color: rgba($error, 0.1);
+    color: $error;
+  }
+}
+
+.clearAll {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  text-decoration: underline;
+  margin-top: $space-4;
+  transition: color $transition-base;
+
+  &:hover { color: $error; }
+}
+
+// --- Order Summary ---
+.summary {
+  @include flex-column;
+  gap: $space-4;
+  padding: $space-6;
+  background-color: $white;
+  border: 1px solid $pink-100;
+  border-radius: $radius-lg;
+  height: fit-content;
+  position: sticky;
+  top: 90px;
+}
+
+.summaryTitle {
+  font-family: $font-display;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  padding-bottom: $space-4;
+  border-bottom: 1px solid $pink-100;
+}
+
+.summaryRow {
+  @include flex-between;
+  font-size: $font-size-sm;
+  color: $color-text-light;
+}
+
+.totalRow {
+  padding-top: $space-4;
+  border-top: 1px solid $pink-100;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-text;
+}
+
+.checkoutBtn {
+  width: 100%;
+  margin-top: $space-2;
+}
+
+.continueLink {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  text-align: center;
+  transition: color $transition-base;
+
+  &:hover { color: $color-primary; }
+}

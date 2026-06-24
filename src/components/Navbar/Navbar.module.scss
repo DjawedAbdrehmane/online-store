@@ -1,0 +1,225 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-navbar;
+  background-color: rgba($white, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid $pink-100;
+}
+
+.nav {
+  @include container;
+  @include flex-between;
+  height: 64px;
+
+  @include md {
+    height: 72px;
+  }
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: $space-6;
+  flex: 1;
+}
+
+.navLink {
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-light;
+  text-decoration: none;
+  padding: $space-2 0;
+  position: relative;
+  transition: color $transition-base;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: $color-primary;
+    transition: width $transition-base;
+  }
+
+  &:hover,
+  &.active {
+    color: $color-primary;
+  }
+
+  &.active::after {
+    width: 100%;
+  }
+}
+
+.logo {
+  font-family: $font-display;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-text;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  @include md {
+    font-size: $font-size-3xl;
+  }
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.iconBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: $color-text;
+  transition: all $transition-base;
+
+  &:hover {
+    background-color: $pink-100;
+    color: $color-primary;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: $radius-full;
+  background-color: $color-primary;
+  color: $white;
+  font-size: 10px;
+  font-weight: $font-weight-bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+// --- Hamburger ---
+.hamburger {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.bar {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: $color-text;
+  position: relative;
+  transition: all $transition-base;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 2px;
+    background-color: $color-text;
+    transition: all $transition-base;
+  }
+
+  &::before {
+    top: -6px;
+  }
+
+  &::after {
+    top: 6px;
+  }
+
+  &.open {
+    background-color: transparent;
+
+    &::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+// --- Mobile Menu ---
+.overlay {
+  position: fixed;
+  inset: 0;
+  top: 64px;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: $z-drawer - 1;
+  animation: fadeIn 0.2s ease;
+}
+
+.mobileMenu {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background-color: $white;
+  z-index: $z-drawer;
+  padding: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  box-shadow: $shadow-lg;
+  animation: fadeInDown 0.2s ease;
+}
+
+.mobileLink {
+  font-family: $font-body;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  transition: all $transition-base;
+
+  &:hover,
+  &.active {
+    background-color: $pink-100;
+    color: $color-primary;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

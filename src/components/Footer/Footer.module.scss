@@ -1,0 +1,111 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  background-color: $white;
+  border-top: 1px solid $pink-100;
+  margin-top: auto;
+}
+
+.container {
+  @include container;
+  padding-top: $space-12;
+  padding-bottom: $space-8;
+}
+
+.grid {
+  @include grid(1, $space-8);
+
+  @include md {
+    @include grid(2, $space-8);
+  }
+
+  @include lg {
+    @include grid(4, $space-8);
+  }
+}
+
+.brand {
+  @include flex-column;
+  gap: $space-3;
+}
+
+.logo {
+  font-family: $font-display;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-text;
+  text-decoration: none;
+}
+
+.tagline {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  line-height: $line-height-relaxed;
+  max-width: 280px;
+}
+
+.column {
+  @include flex-column;
+  gap: $space-3;
+
+  nav {
+    @include flex-column;
+    gap: $space-2;
+  }
+}
+
+.columnTitle {
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-text;
+  margin-bottom: $space-1;
+}
+
+.link {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.socials {
+  display: flex;
+  gap: $space-3;
+}
+
+.socialIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: $color-text-muted;
+  background-color: $pink-50;
+  transition: all $transition-base;
+
+  &:hover {
+    background-color: $color-primary;
+    color: $white;
+    transform: translateY(-2px);
+  }
+}
+
+.bottom {
+  margin-top: $space-10;
+  padding-top: $space-6;
+  border-top: 1px solid $pink-100;
+  text-align: center;
+
+  p {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}

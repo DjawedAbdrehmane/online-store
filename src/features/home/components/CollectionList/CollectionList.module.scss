@@ -1,0 +1,39 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+  background-color: $white;
+}
+
+.container {
+  @include container;
+}
+
+.grid {
+  @include grid(1, $space-6);
+
+  @include sm {
+    @include grid(2, $space-6);
+  }
+
+  @include md {
+    @include grid(3, $space-8);
+  }
+}
+
+.gridItem {
+  opacity: 0;
+  transform: translateY(20px);
+
+  .visible & {
+    animation: fadeInUp 0.5s ease forwards;
+  }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

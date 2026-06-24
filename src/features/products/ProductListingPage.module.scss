@@ -1,0 +1,88 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  @include section-padding;
+  min-height: 60vh;
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  @include flex-column;
+  gap: $space-4;
+  margin-bottom: $space-10;
+
+  @include md {
+    @include flex-between;
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.title {
+  @include heading($font-size-2xl);
+
+  @include md {
+    @include heading($font-size-3xl);
+  }
+}
+
+.description {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  margin-top: $space-2;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+}
+
+.count {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  white-space: nowrap;
+}
+
+.sort {
+  padding: $space-2 $space-4;
+  border: 1px solid $pink-200;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  color: $color-text;
+  background-color: $white;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+
+  &:focus {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+.grid {
+  @include grid(2, $space-4);
+
+  @include md {
+    @include grid(3, $space-6);
+  }
+
+  @include lg {
+    @include grid(4, $space-6);
+  }
+}
+
+.empty {
+  @include flex-center;
+  padding: $space-16;
+  color: $color-text-muted;
+  font-size: $font-size-base;
+}

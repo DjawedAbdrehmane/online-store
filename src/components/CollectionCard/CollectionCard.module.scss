@@ -1,0 +1,38 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+  @include hover-lift;
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+.link {
+  display: block;
+  text-decoration: none;
+}
+
+.imageWrapper {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background-color: $pink-50;
+}
+
+.info {
+  @include flex-column;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4 $space-2;
+  text-align: center;
+}
+
+.name {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+
+  @include md {
+    font-size: $font-size-lg;
+  }
+}

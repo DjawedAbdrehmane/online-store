@@ -1,0 +1,153 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  @include flex-center;
+  min-height: 100vh;
+  padding: $space-6;
+  background: linear-gradient(135deg, $pink-50 0%, $pink-100 100%);
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background-color: $white;
+  border-radius: $radius-xl;
+  padding: $space-8 $space-6;
+  box-shadow: $shadow-lg;
+  text-align: center;
+  animation: scaleIn 0.3s ease;
+
+  @include md {
+    padding: $space-10 $space-8;
+  }
+}
+
+.logo {
+  display: inline-block;
+  font-family: $font-display;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-text;
+  margin-bottom: $space-6;
+}
+
+.title {
+  @include heading($font-size-2xl);
+  margin-bottom: $space-2;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  margin-bottom: $space-6;
+}
+
+.error {
+  background-color: rgba($error, 0.08);
+  color: $error;
+  font-size: $font-size-sm;
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  margin-bottom: $space-4;
+  text-align: left;
+}
+
+.form {
+  @include flex-column;
+  gap: $space-4;
+  text-align: left;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+}
+
+.field {
+  @include flex-column;
+  gap: $space-1;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+}
+
+.input {
+  width: 100%;
+  padding: $space-3 $space-4;
+  border: 2px solid $pink-200;
+  border-radius: $radius-md;
+  font-size: $font-size-base;
+  color: $color-text;
+  background-color: $white;
+  transition: border-color $transition-base, box-shadow $transition-base;
+
+  &::placeholder {
+    color: $gray-300;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+  }
+}
+
+.inputError {
+  border-color: $error;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba($error, 0.1);
+  }
+}
+
+.fieldError {
+  font-size: $font-size-xs;
+  color: $error;
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: $space-2;
+}
+
+.switchText {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  margin-top: $space-6;
+}
+
+.switchLink {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-primary-hover;
+    text-decoration: underline;
+  }
+}
+
+.demoNote {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  margin-top: $space-4;
+  padding: $space-2 $space-3;
+  background-color: $pink-50;
+  border-radius: $radius-md;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

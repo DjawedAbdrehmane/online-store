@@ -1,0 +1,48 @@
+@use 'reset';
+@use 'typography';
+@use 'animations';
+@use 'variables' as *;
+
+// --- Global Styles ---
+body {
+  background-color: $color-bg;
+}
+
+// --- Utility Classes ---
+.container {
+  width: 100%;
+  max-width: $container-max;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $container-padding;
+  padding-right: $container-padding;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// --- Selection ---
+::selection {
+  background-color: $pink-200;
+  color: $color-text;
+}
+
+// --- Focus Visible ---
+:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+// --- Page transition wrapper ---
+.page-transition {
+  animation: fadeIn 0.3s ease;
+}

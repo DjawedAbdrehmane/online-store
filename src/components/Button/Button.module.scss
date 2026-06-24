@@ -1,0 +1,91 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.button {
+  @include button-base;
+
+  // --- Sizes ---
+  &.sm {
+    padding: $space-2 $space-4;
+    font-size: $font-size-xs;
+  }
+
+  &.md {
+    padding: $space-3 $space-6;
+    font-size: $font-size-sm;
+  }
+
+  &.lg {
+    padding: $space-4 $space-8;
+    font-size: $font-size-base;
+  }
+
+  // --- Variants ---
+  &.primary {
+    background-color: $color-primary;
+    color: $white;
+    border-color: $color-primary;
+
+    &:hover:not(:disabled) {
+      background-color: $color-primary-hover;
+      border-color: $color-primary-hover;
+      box-shadow: $shadow-pink;
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+  }
+
+  &.outline {
+    background-color: transparent;
+    color: $color-primary;
+    border-color: $color-primary;
+
+    &:hover:not(:disabled) {
+      background-color: $color-primary;
+      color: $white;
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+  }
+
+  &.ghost {
+    background-color: transparent;
+    color: $color-text;
+    border-color: transparent;
+
+    &:hover:not(:disabled) {
+      background-color: $pink-100;
+      color: $color-primary;
+    }
+  }
+
+  // --- Loading ---
+  &.loading {
+    position: relative;
+    cursor: wait;
+  }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  position: absolute;
+}
+
+.hiddenText {
+  visibility: hidden;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

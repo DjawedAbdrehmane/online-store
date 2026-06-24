@@ -1,0 +1,37 @@
+@use '../../styles/variables' as *;
+
+.marquee {
+  background-color: $pink-100;
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.track {
+  display: inline-flex;
+  animation: marquee 30s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.item {
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  letter-spacing: 0.02em;
+  padding: 0 8px;
+}
+
+.separator {
+  color: $color-primary;
+  margin: 0 8px;
+  font-size: $font-size-xs;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
